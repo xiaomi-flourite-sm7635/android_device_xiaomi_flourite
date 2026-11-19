@@ -1,4 +1,4 @@
-## Firmware images from flourite OS3.0.306.0.WPRMIXM.
+## Firmware images from flourite OS3.0.308.0.WPRMIXM.
 ## Regional modem images are packaged in vendor, not flashed to modem slots.
 
 abl.img;AB

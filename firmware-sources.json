@@ -1,12 +1,12 @@
 {
-    "base": "OS3.0.306.0.WPRMIXM",
+    "base": "OS3.0.308.0.WPRMIXM",
     "china": "OS3.0.318.0.WPRCNXM",
     "modem_images": {
         "flourite_global": {
-            "release": "OS3.0.306.0.WPRMIXM",
-            "size": 252620800,
+            "release": "OS3.0.308.0.WPRMIXM",
+            "size": 252604416,
             "filesystem_size": 367001600,
-            "sha256": "a8c61ee953834d635cbe28be6b43173e5459d17deaad15f1e63e7dcd11cfd4dc"
+            "sha256": "91a20a1fd441955b6f135953e430d32d38919a100ea940dc8fda0761ba0a3a0b"
         },
         "flourite_cn": {
             "release": "OS3.0.318.0.WPRCNXM",
