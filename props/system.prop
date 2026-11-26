@@ -1,3 +1,7 @@
+# ADPF
+debug.hwui.use_hint_manager=true
+debug.sf.enable_adpf_cpu_hint=true
+
 # Device
 ro.product.mod_device=flourite_global
 
