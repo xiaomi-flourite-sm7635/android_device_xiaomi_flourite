@@ -128,9 +128,9 @@ if [ -d /proc/sys/walt ]; then
 	# Turn off scheduler boost at the end
 	echo 0 > /proc/sys/walt/sched_boost
 
-	# WALT covers initial input latency; PowerHAL boosts big cores and GPU.
-	echo 1113600 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
-	echo 40 > /proc/sys/walt/input_boost/input_boost_ms
+	# Let ADPF/WALT scale UI work without a fixed little-core input floor.
+	echo 0 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
+	echo 0 > /proc/sys/walt/input_boost/input_boost_ms
 	echo 0 > /proc/sys/walt/input_boost/sched_boost_on_input
 
 	# Cover early FOD wake-up before the framework's display/ADPF hints.
