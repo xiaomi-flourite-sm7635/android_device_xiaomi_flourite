@@ -42,7 +42,7 @@ class PartsActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             FlouritePartsTheme {
-                PartsHomeScreen { route ->
+                PartsHomeScreen(onBack = ::finish) { route ->
                     if (!pending && route in PAGES) {
                         pending = true
                         startActivity(Intent(this, PartsSubActivity::class.java).putExtra(PAGE, route))

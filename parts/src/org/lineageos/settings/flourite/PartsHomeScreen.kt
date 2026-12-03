@@ -28,7 +28,7 @@ import org.lineageos.settings.flourite.ui.PartsPreferenceGroup
 import org.lineageos.settings.flourite.ui.PartsScaffold
 
 @Composable
-fun PartsHomeScreen(onNavigate: (String) -> Unit) {
+fun PartsHomeScreen(onBack: () -> Unit, onNavigate: (String) -> Unit) {
     val context = LocalContext.current
     val repository = remember(context) { DeviceInfoRepository(context) }
     val capacity by produceState<DeviceCapacity?>(null, repository) {
@@ -37,7 +37,7 @@ fun PartsHomeScreen(onNavigate: (String) -> Unit) {
 
     PartsScaffold(
         title = stringResource(R.string.flourite_parts_title),
-        expandedHeight = 184.dp,
+        onBack = onBack,
     ) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
