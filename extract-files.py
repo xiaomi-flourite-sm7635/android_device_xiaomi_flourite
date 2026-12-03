@@ -71,6 +71,12 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # Only the packaging name changes; keep the stock service and AIDL instance.
+    'vendor/etc/init/android.hardware.thermal-service.qti-flourite.rc': blob_fixup()
+        .regex_replace(
+            r'(?m)^service vendor\.thermal-hal /vendor/bin/hw/android\.hardware\.thermal-service\.qti$',
+            'service vendor.thermal-hal /vendor/bin/hw/android.hardware.thermal-service.qti-flourite',
+        ),
     'vendor/etc/camera/cameraopt_perf.json': blob_fixup()
         .call(fixup_camera_performance),
     # The device init script selects NXP or TMS before starting any NFC HAL.

@@ -1805,6 +1805,7 @@ vendor/bin/hw/android.hardware.contexthub-service.qmi
 vendor/bin/hw/android.hardware.gatekeeper-service-qti
 vendor/bin/hw/android.hardware.secure_element-service.qti
 vendor/bin/hw/android.hardware.security.keymint-service-qti
+vendor/bin/hw/android.hardware.thermal-service.qti:vendor/bin/hw/android.hardware.thermal-service.qti-flourite;REQUIRED=android.hardware.thermal-service.qti-flourite.xml|deacfe960f508239da42f56c0d91cac3b4e1c2f1
 vendor/bin/hw/pasrknob
 vendor/bin/hw/qcrilNrd
 vendor/bin/hw/vendor.qti.camera.provider-service_64
@@ -2078,6 +2079,7 @@ vendor/etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc
 vendor/etc/init/android.hardware.gatekeeper-service-qti.rc
 vendor/etc/init/android.hardware.secure_element-service.qti.rc
 vendor/etc/init/android.hardware.security.keymint-service-qti.rc
+vendor/etc/init/android.hardware.thermal-service.qti.rc:vendor/etc/init/android.hardware.thermal-service.qti-flourite.rc|65504c94bd79b9e980a3787d4f4e160bd6a43a02|f187e9b86bed54b17d114256aa82649d16da9031
 vendor/etc/init/cnd.rc
 vendor/etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc
 vendor/etc/init/dataadpl.rc
@@ -2284,6 +2286,7 @@ vendor/etc/vintf/manifest/android.hardware.radio.sim.xml
 vendor/etc/vintf/manifest/android.hardware.radio.voice.xml
 vendor/etc/vintf/manifest/android.hardware.secure_element.xml
 vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml
+vendor/etc/vintf/manifest/android.hardware.thermal-service.qti.xml:vendor/etc/vintf/manifest/android.hardware.thermal-service.qti-flourite.xml|a9c199b57880910585e4b26f070e7b86db595a42
 vendor/etc/vintf/manifest/atfwd-saidl.xml
 vendor/etc/vintf/manifest/bluetooth_audio.xml:vendor/etc/vintf/manifest/bluetooth_audio_qti.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/bttpi-saidl.xml
