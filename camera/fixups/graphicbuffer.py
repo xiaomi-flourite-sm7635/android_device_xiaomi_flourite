@@ -7,6 +7,9 @@ Virtual addresses are translated through ELF segments, never used as file offset
 """
 
 import hashlib
+from pathlib import Path
+
+from .raw_metadata import CameraElf
 
 OLD_ALLOCATION = bytes.fromhex('00 20 80 52')  # mov w0, #0x100
 NEW_ALLOCATION = bytes.fromhex('00 a6 81 52')  # mov w0, #0xd30
@@ -78,8 +81,6 @@ def fixup_camera_graphicbuffer(ctx, file, file_path, *args, **kwargs):
     spec = CAMERA_ALLOCATIONS[file.dst]
     if file.dst in CAMERA_ALLOCATIONS_306:
         # Select by the actual ELF .text size; hashes still validate all bytes.
-        from camera_raw_metadata_fixup import CameraElf
-        from pathlib import Path
         elf_view = CameraElf(Path(file_path).read_bytes())
         if elf_view.sections['.text'][5] == CAMERA_ALLOCATIONS_306[file.dst][1]:
             spec = CAMERA_ALLOCATIONS_306[file.dst]

@@ -1,0 +1,39 @@
+//
+// Copyright (C) 2021-2024 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Compile-time guard for the pinned camera allocation fixups.
+cc_library_static {
+    name: "flourite_camera_abi_check",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["graphicbuffer_abi_check.cpp"],
+    shared_libs: ["libui"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
+
+cc_library_shared {
+    name: "libflourite_camera_metadata",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["raw_metadata.cpp"],
+    header_libs: ["libcutils_headers"],
+    static_libs: ["flourite_camera_abi_check"],
+    shared_libs: [
+        "//vendor/xiaomi/flourite:libcom.xiaomi.metadatautils",
+        "libcamera_metadata",
+        "libdl",
+        "liblog",
+    ],
+    cpp_std: "c++17",
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fvisibility=hidden",
+    ],
+}
