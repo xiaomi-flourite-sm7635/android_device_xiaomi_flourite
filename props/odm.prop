@@ -89,6 +89,14 @@ ro.hardware.fp.fod.lowlight.brightness.threshold=411
 ro.hardware.fp.mievent=true
 ro.hardware.fp.onetrack.period=3600000
 
+# Haptics
+ro.odm.mm.vibrator.device_type=ff
+ro.odm.mm.vibrator.lowPowerMode=true
+ro.odm.mm.vibrator.resonant_frequency=170
+ro.odm.mm.vibrator.si_sys_path=/sys/bus/i2c/drivers/sih_haptic_688X/7-006b
+ro.odm.mm.vibrator.slide_effect_protect_time=20
+ro.odm.mm.vibrator.sys_path=/sys/bus/i2c/drivers/haptic_rt/7-005f
+
 # Media
 ro.odm.build.media_performance_class=0
 ro.vendor.media_performance_class=0
