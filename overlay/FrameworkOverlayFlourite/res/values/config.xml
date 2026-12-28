@@ -9,6 +9,26 @@
          available on some devices. -->
     <bool name="config_enableHapticTextHandle">true</bool>
 
+    <!-- Short fallback pulses in milliseconds for unsupported HAL effects. -->
+    <integer-array name="config_clockTickVibePattern">
+        <item>0</item>
+        <item>6</item>
+    </integer-array>
+    <integer-array name="config_virtualKeyVibePattern">
+        <item>0</item>
+        <item>9</item>
+    </integer-array>
+    <integer-array name="config_longPressVibePattern">
+        <item>0</item>
+        <item>15</item>
+    </integer-array>
+    <integer-array name="config_doubleClickVibePattern">
+        <item>0</item>
+        <item>10</item>
+        <item>60</item>
+        <item>10</item>
+    </integer-array>
+
     <!-- Set this to true to enable the platform's auto-power-save modes like doze and
          app standby.  These are not enabled by default because they require a standard
          cloud-to-device messaging service for apps to interact correctly with the modes
