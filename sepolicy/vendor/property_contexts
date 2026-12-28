@@ -4,6 +4,7 @@ vendor.audio.voice.receiver.status u:object_r:vendor_audio_prop:s0
 
 # Haptics
 ro.odm.mm.vibrator. u:object_r:vendor_flourite_haptic_prop:s0 prefix
+persist.vendor.flourite.haptics.stock u:object_r:vendor_flourite_haptic_prop:s0 exact bool
 
 # Touch
 persist.vendor.hostprocess.filmstatus u:object_r:vendor_touch_film_prop:s0 exact int

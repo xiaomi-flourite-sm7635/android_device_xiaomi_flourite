@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# Parsed after vendor.xiaomi.hardware.vibratorfeature.service.rc in /odm/etc/init.
+# Keep its device setup and boot actions. Only one process may own the actuator.
+service vibratorfeature-hal-service /odm/bin/hw/vendor.xiaomi.hardware.vibratorfeature.service
+    override
+    disabled
+    class hal
+    user system
+    group system input audio
+    setenv RICHTAP_DEVICE_PATH /dev/qcom_haptic
+    setenv ENV_RICHTAP_CONFIG_PATH /odm/etc/aac_richtap.config
+
+service vendor.flourite-vibrator /odm/bin/hw/android.hardware.vibrator-service.flourite
+    class hal
+    user system
+    group system input
+
+# No matching device, stock requested, or HAL exited unexpectedly. init has
+# reaped the process. Cancel its pending restart and use Xiaomi for this boot.
+on property:init.svc.vendor.flourite-vibrator=restarting
+    stop vendor.flourite-vibrator
+    start vibratorfeature-hal-service

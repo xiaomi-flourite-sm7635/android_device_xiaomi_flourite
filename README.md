@@ -41,6 +41,16 @@ vendor slot and is updated or rolled back with the ROM; modem partitions are
 not flashed. Recovery retains its existing partition-based firmware mount.
 When updating the stock base, refresh both image pins and rebuild vendor.
 
+The `vibrator/` service handles SIH6887 actuators. Other variants use the
+Xiaomi HAL. Keep the pinned ODM executable and VINTF manifest together
+from **OS4.0.1.0.XPRMIXM** when extracting blobs. The manifest declares
+both `IVibrator/default` and `IVibrator/vibratorfeature`. The device tree
+also installs its own input exclusion list.
+
+To compare both services on SIH6887, set `persist.vendor.flourite.haptics.stock`
+to `true` as root and reboot. Set it to `false` and reboot to restore automatic
+selection.
+
 ```sh
 source build/envsetup.sh
 breakfast flourite

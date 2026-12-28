@@ -32,7 +32,6 @@ Fix the reported error and run the helper again before building.
 - 0005 limits Treble compatibility tests to older platform versions.
 - 0006 allows the device to select StrongBox declarations by hardware variant.
 - 0007 rejects failed or null HIDL codec configurables before constructing a client.
-- 0008 recognizes ICS haptics in the vibrator HAL and excludes them from generic input handling.
 - 0009 supplies the source SM8650 audio HAL's Xiaomi amplifier and karaoke ABI
   hooks, plus the AGM/PAL IPC headers. It combines the two older audio commits
   so the helper can check and apply their dependent changes together. The xlog

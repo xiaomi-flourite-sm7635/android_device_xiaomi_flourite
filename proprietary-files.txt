@@ -63,7 +63,7 @@ odm/bin/hw/misensor_camera
 odm/bin/hw/vendor.xiaomi.hardware.bdShortMsg-service
 odm/bin/hw/vendor.xiaomi.hardware.dtool1-service
 odm/bin/hw/vendor.xiaomi.hardware.mediaeventgatherservice-service
-odm/bin/hw/vendor.xiaomi.hardware.vibratorfeature.service
+odm/bin/hw/vendor.xiaomi.hardware.vibratorfeature.service|b36c4a0e26bb65b4d7410bcd2647b24de58baf82
 odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
 odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl;DISABLE_DEPS
 odm/bin/ispv4_ddr_boot
@@ -1229,7 +1229,7 @@ odm/etc/vintf/manifest/vendor.xiaomi.hardware.mediaeventgatherservice.xml
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.miguardca.xml
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.mikeybag.xml
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.mpayjoyca.xml
-odm/etc/vintf/manifest/vendor.xiaomi.hardware.vibratorfeature.service.xml
+odm/etc/vintf/manifest/vendor.xiaomi.hardware.vibratorfeature.service.xml|6c0e18918d178001f25bd0f0a64f501e66e9acba|22e73e67c465e3ea1e8987e9a813e0ef8ed76b9d
 odm/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml
 odm/etc/vintf/manifest/vendor.xiaomi.sensor.citsensorservice.aidl.xml
 odm/firmware/0_click_RTP.bin
