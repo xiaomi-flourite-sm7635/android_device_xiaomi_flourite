@@ -1,7 +1,7 @@
 # Xiaomi flourite
 
 LineageOS 24 device tree for POCO M8 Pro 5G / Redmi Note 15 Pro+ 5G
-(SM7635, volcano). Stock base: **OS3.0.308.0.WPRMIXM** (Android16, November2026).
+(SM7635, volcano). Stock base: **OS4.0.1.0.XPRMIXM** (Android 17, November 2026).
 
 ## Build
 
@@ -14,8 +14,8 @@ the toolchain paths and host dependencies.
 Extract proprietary files into `vendor/xiaomi/flourite` using `extract-files.py`.
 Camera blob corrections are applied during extraction.
 
-Use extracted stock **OS3.0.308.0.WPRMIXM** as the base and
-**OS3.0.318.0.WPRCNXM** for the CN camera/NFC additions and radio firmware:
+Use extracted stock **OS4.0.1.0.XPRMIXM** as the base and
+**OS4.0.1.0.XPRCNXM** for the CN camera/NFC additions and radio firmware:
 
 ```sh
 PYTHONPATH=tools/extract-utils python3 device/xiaomi/flourite/extract-files.py /path/to/global-dump \

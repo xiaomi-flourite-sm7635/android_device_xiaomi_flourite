@@ -1,22 +1,22 @@
 {
-    "base": "OS3.0.308.0.WPRMIXM",
-    "china": "OS3.0.318.0.WPRCNXM",
+    "base": "OS4.0.1.0.XPRMIXM",
+    "china": "OS4.0.1.0.XPRCNXM",
     "modem_images": {
         "flourite_global": {
-            "release": "OS3.0.308.0.WPRMIXM",
-            "size": 252604416,
+            "release": "OS4.0.1.0.XPRMIXM",
+            "size": 253734912,
             "filesystem_size": 367001600,
-            "sha256": "91a20a1fd441955b6f135953e430d32d38919a100ea940dc8fda0761ba0a3a0b"
+            "sha256": "39995594d4f08169550733b83399d0eef0d600e27d62e2fb3de6d4236b449639"
         },
         "flourite_cn": {
-            "release": "OS3.0.318.0.WPRCNXM",
-            "size": 236826624,
+            "release": "OS4.0.1.0.XPRCNXM",
+            "size": 238923776,
             "filesystem_size": 367001600,
-            "sha256": "8d69189c6f17bdd623431d3b228105b0534be894b5dba29404d563becbb61046"
+            "sha256": "0df2bf50a8d274ef5cd5550c9561fd9de5818afdc4bcbf127782cdd7de544a98"
         }
     },
     "china_files": {
-        "vendor/lib64/7816-3-T1.so": "c12f28b9d29a9b4cd63e05a16b3fb03c962398932a69fdd2cf6c281bbc1b11be",
+        "vendor/lib64/7816-3-T1.so": "fa02ebebd5f946fba5327418f69e2a0b565391264ad12a796ad4f349d279f484",
         "odm/lib64/camera/com.qti.sensormodule.flourite_aac_ov08f10_ultra_ii.cn.bin": "5d7bf040d0ff07c140fce5dd1681e233b4412fd33201624a3d48ae3c33deaf47",
         "odm/lib64/camera/com.qti.sensormodule.flourite_aac_ov32d40_front_ii.cn.bin": "512ed30d0835d533881376d25b1732f3f40b4ce8b2c2713aa99a5a787baf3f73",
         "odm/lib64/camera/com.qti.sensormodule.flourite_aac_ov50m40_tele_ii.cn.bin": "5b2b05178f4aed24f66a2b038ef9a72a398f9a3a146aba6a8b07d462c0252df8",
@@ -38,10 +38,10 @@
         "vendor/etc/libnfc-tms_RF_EC2.conf": "10db8ca949c4b9e8e03b4e2d19b733cc97781ebb36fc72e09af01680dcf8e13f",
         "vendor/etc/libnfc-tms_RF_GB1.conf": "b6c13b1d37abc97b6161bac4aea826fa15082ceba420102ed04b8f6636bbc8b9",
         "vendor/etc/libese-tms.conf": "d851745a7d51272c3d4eaa9d6864203739d06b70b9a53ae9b5915e4211e7dde7",
-        "vendor/etc/SEC_THN31_FW_VTP.txt.bin": "02a2d89b56d887ff4348db955c1d14ab151dec115c79a5a3a3ed106e60ed6388",
+        "vendor/etc/SEC_THN31_FW_VTP.txt.bin": "a13438ad6226043282f591241918f212a50ddb0adf651f75a215796c678d10a1",
         "vendor/lib64/nfc_nci.thn31nfc.tms.so": "ba2a056e8a6e6300579ece6a2be470ccad9f2c50bf8359173b151c0f9b355323",
         "vendor/lib64/libtms_oma.so": "388d45880202cedc46d95cd0957f3dfa48bc94f060e2f408f25840672b32d247",
-        "vendor/lib64/libtms_seimpl_tee.so": "2bb89257d6b3cdf4708b50d767e6d183e835b9848278b620b89ffdb18e856d4d",
+        "vendor/lib64/libtms_seimpl_tee.so": "2c103ec79348e34c97459bbb6aec79ee87d5a2440515cc5a29ce5fe405c72d42",
         "vendor/lib64/tms-cos-dl-common.so": "cfe249cd05261e215c51e0521ee343f2138943f8fbea44309a94471f2014e27c",
         "vendor/lib64/tms-cos-dl-ree.so": "2f1e3c9c1e9d40bfa8609b2a616db77ee0225ed3b76c2b907f81e17bfc7e8ff7",
         "vendor/lib64/tms-utils.so": "3f8bdb34f9ae1ab5c6abcd1a14d9f11268110438eb5aeb732066f77ec49e10d9",

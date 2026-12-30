@@ -46,6 +46,15 @@ FIRMWARE_306 = {
     },
 }
 
+# OS4.0.1.0.XPRMIXM retains the 306 relocation and version tables.
+# The two stream update return addresses move to 0x24856c and 0x2485a0.
+FIRMWARE_401 = {
+    'text_size': 0x370D30,
+    'text_sha256': '6aade10ea339b724413649d9272cd7340e71ce87ec81ed2699b41cec3aca8cc1',
+    'symbol_layout_sha256': '1be8cac67335401f2300fecfc261ee05e2dd002b0093d99328bb64dace464106',
+    'tables': FIRMWARE_306['tables'],
+}
+
 
 def _cstring(data, offset):
     if not 0 <= offset < len(data):
@@ -115,10 +124,11 @@ class CameraElf:
 
 def _check_text(elf):
     text = elf.sections['.text']
-    version = FIRMWARE_306 if text[5] == FIRMWARE_306['text_size'] else {
+    versions = {v['text_size']: v for v in (FIRMWARE_306, FIRMWARE_401)}
+    version = versions.get(text[5], {
         'text_size': TEXT_SIZE, 'text_sha256': TEXT_SHA256,
         'symbol_layout_sha256': SYMBOL_LAYOUT_SHA256, 'tables': TABLE_SHA256,
-    }
+    })
     if (text[3] != TEXT_VA or text[5] != version['text_size'] or
             hashlib.sha256(elf.contents(text)).hexdigest() != version['text_sha256']):
         raise ValueError('Camera text changed; re-audit RAW metadata call sites')

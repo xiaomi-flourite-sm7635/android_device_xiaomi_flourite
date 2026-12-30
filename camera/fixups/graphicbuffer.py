@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Pinned GraphicBuffer allocation fixes for flourite 304/306 camera blobs.
+"""Pinned GraphicBuffer allocation fixes for flourite camera blobs.
 
 Only audited operator-new size arguments are changed. A normalized .text hash
 rejects different firmware and unrelated binary edits. Reapplication is safe.
@@ -54,6 +54,12 @@ CAMERA_ALLOCATIONS_306 = {
     ),
 }
 
+# OS4.0.1.0.XPRMIXM moves both ImageBuffer constructors by 0x124.
+CAMERA_CORE_401 = (
+    0x115000, 0x370D30, (0x21EE3C, 0x21F5F0),
+    'c8903ded910a9470d7fdb3ace56804d5de3d7fb37fef11fccd40bdd02be5d446',
+)
+
 
 def patched_text(data, spec):
     start, size, addresses, expected_hash = spec
@@ -82,7 +88,10 @@ def fixup_camera_graphicbuffer(ctx, file, file_path, *args, **kwargs):
     if file.dst in CAMERA_ALLOCATIONS_306:
         # Select by the actual ELF .text size; hashes still validate all bytes.
         elf_view = CameraElf(Path(file_path).read_bytes())
-        if elf_view.sections['.text'][5] == CAMERA_ALLOCATIONS_306[file.dst][1]:
+        text_size = elf_view.sections['.text'][5]
+        if text_size == CAMERA_CORE_401[1]:
+            spec = CAMERA_CORE_401
+        elif text_size == CAMERA_ALLOCATIONS_306[file.dst][1]:
             spec = CAMERA_ALLOCATIONS_306[file.dst]
     start, size, addresses, _ = spec
     with open(file_path, 'rb') as stream:

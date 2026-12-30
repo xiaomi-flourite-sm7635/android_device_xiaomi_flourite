@@ -1,8 +1,7 @@
 ## Proprietary files for flourite.
 ## CN additions are pinned in firmware-sources.json; use --china-source.
 ##
-## Refreshed from Xiaomi OS3.0.308.0.WPRMIXM (Android 16), preserving the
-## SM7635/volcano references, then closed over stock ELF dependencies.
+## Global source: Xiaomi OS4.0.1.0.XPRMIXM (Android 17, SM7635/volcano).
 ## Prune entries only after a successful build and on-device validation.
 
 # Regional modem images
@@ -61,7 +60,6 @@ odm/bin/hw/android.hardware.weaver-service.nxp-qti
 odm/bin/hw/mifaced
 odm/bin/hw/misensor_camera
 odm/bin/hw/vendor.xiaomi.hardware.bdShortMsg-service
-odm/bin/hw/vendor.xiaomi.hardware.dtool1-service
 odm/bin/hw/vendor.xiaomi.hardware.mediaeventgatherservice-service
 odm/bin/hw/vendor.xiaomi.hardware.vibratorfeature.service|b36c4a0e26bb65b4d7410bcd2647b24de58baf82
 odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
@@ -955,7 +953,6 @@ odm/etc/init/nfc-service-nxp.rc
 odm/etc/init/vendor.xiaomi.hardware.aidl.mtdservice-service.rc
 odm/etc/init/vendor.xiaomi.hardware.aidl.tidaservice-service.rc
 odm/etc/init/vendor.xiaomi.hardware.bdShortMsg.rc
-odm/etc/init/vendor.xiaomi.hardware.dtool1.rc
 odm/etc/init/vendor.xiaomi.hardware.mediaeventgatherservice.rc
 odm/etc/init/vendor.xiaomi.hardware.mfidoca-service.rc
 odm/etc/init/vendor.xiaomi.hardware.miguardca.rc
@@ -1622,7 +1619,6 @@ odm/lib64/libFaceUnlock.so
 odm/lib64/libIntelligentFocus.so
 odm/lib64/libMiDispDevManager.so
 odm/lib64/libMiStereoFactoryCalibAnalyzeBin_qual.so
-odm/lib64/libSEGModel.so
 odm/lib64/libTrueSight.so
 odm/lib64/libaachaptics.so
 odm/lib64/libadaptivehdr.so
@@ -1768,7 +1764,7 @@ odm/lib64/vendor.xiaomi.hardware.mrm-V1-ndk_platform.so
 odm/lib64/vendor.xiaomi.hardware.otrpagent@2.0-impl.so
 
 # Vendor
-vendor/apex/com.google.android.widevine.nonupdatable.apex
+vendor/apex/com.google.android.widevine.lazy.apex
 vendor/app/CACertService/CACertService.apk
 vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_vendor_symlink
 vendor/app/ConnectionSecurityService/ConnectionSecurityService.apk
@@ -1854,8 +1850,6 @@ vendor/bin/poweropt-service
 vendor/bin/ppd
 vendor/bin/qcc-vendor
 vendor/bin/qdcmss
-vendor/bin/qesdk-manager
-vendor/bin/qesdk-secmanager
 vendor/bin/qlm-service
 vendor/bin/qmipriod
 vendor/bin/qms
@@ -2111,8 +2105,6 @@ vendor/etc/init/port-bridge.rc
 vendor/etc/init/poweropt-service.rc
 vendor/etc/init/qcrilNrd.rc
 vendor/etc/init/qdcmss.rc
-vendor/etc/init/qesdk-manager.rc
-vendor/etc/init/qesdk-secmanager.rc
 vendor/etc/init/qmipriod.debug.rc
 vendor/etc/init/qmipriod.rc
 vendor/etc/init/qms.rc
@@ -2253,8 +2245,6 @@ vendor/etc/seccomp_policy/gnss@2.0-xtra-daemon.policy
 vendor/etc/seccomp_policy/gnss@2.0-xtwifi-client.policy
 vendor/etc/seccomp_policy/imsrtp.policy
 vendor/etc/seccomp_policy/qcrilnr@2.0.policy
-vendor/etc/seccomp_policy/qesdk.policy
-vendor/etc/seccomp_policy/qesdksec.policy
 vendor/etc/seccomp_policy/qms.policy
 vendor/etc/seccomp_policy/qspm.policy
 vendor/etc/seccomp_policy/qti-systemd.policy
@@ -2298,7 +2288,6 @@ vendor/etc/vintf/manifest/dpm-saidl.xml
 vendor/etc/vintf/manifest/imsdcservice-saidl.xml
 vendor/etc/vintf/manifest/mwqem-saidl.xml
 vendor/etc/vintf/manifest/qcrilhook-saidl.xml
-vendor/etc/vintf/manifest/qesdk-manager.xml
 vendor/etc/vintf/manifest/qms-saidl.xml
 vendor/etc/vintf/manifest/qtiradio-saidl.xml
 vendor/etc/vintf/manifest/secure_element-service.xml
@@ -3370,7 +3359,6 @@ vendor/lib64/vendor.xiaomi.hardware.bgservice@1.0-impl.so
 vendor/lib64/vendor.xiaomi.hardware.bgservice@1.0.so
 vendor/lib64/vendor.xiaomi.hardware.display.mihwcextension-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.displayfeature_aidl-V2-ndk.so
-vendor/lib64/vendor.xiaomi.hardware.dtool1-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.mfidoca-V1-ndk_platform.so
@@ -3408,18 +3396,18 @@ vendor/lib64/android.hardware.audio@7.1-util.so:vendor/lib64/android.hardware.au
 vendor/lib64/hw/android.hardware.audio@7.1-impl.so
 
 # System Ext
-system_ext/app/AtFwd2/AtFwd2.apk
-system_ext/app/FrameworksUtilsSysService/FrameworksUtilsSysService.apk
 system_ext/app/PowerOffAlarm/PowerOffAlarm.apk
 system_ext/app/QCC/QCC.apk
-system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
+system_ext/app/atfwd/atfwd.apk
 system_ext/bin/dpmd
+system_ext/bin/imsvtdaemon
 system_ext/bin/qccsyshal@1.2-service
 system_ext/bin/qccsyshal_aidl-service
 system_ext/bin/tcmd
 system_ext/bin/wfdservice64
 system_ext/etc/dpm/dpm.conf
 system_ext/etc/init/dpmd.rc
+system_ext/etc/init/imsvtdaemon.rc
 system_ext/etc/init/qspa_system.rc
 system_ext/etc/init/tcmd.rc
 system_ext/etc/init/vendor.qti.hardware.qccsyshal@1.2-service.rc
@@ -3438,6 +3426,7 @@ system_ext/etc/permissions/vendor.qti.imsdcservice.xml
 system_ext/etc/permissions/vendor.xiaomi.hardware.aidl.intentaware-V1-java-permission.xml
 system_ext/etc/permissions/wfd-system-ext-privapp-permissions-qti.xml
 system_ext/etc/qspa/qspa_default.rc
+system_ext/etc/seccomp_policy/imsvtdaemon.policy
 system_ext/etc/seccomp_policy/tcmd.policy
 system_ext/etc/seccomp_policy/wfdservice64.policy
 system_ext/etc/sysconfig/qti_telephony_system_packages_config.xml
@@ -3449,6 +3438,7 @@ system_ext/framework/com.android.hotwordenrollment.common.util.jar
 system_ext/framework/com.qti.dpmframework.jar
 system_ext/framework/dpmapi.jar
 system_ext/framework/qcrilhook.jar
+system_ext/framework/vendor.qti.ImsVtService-java.jar
 system_ext/framework/vendor.qti.hardware.alarm-V1.0-java.jar
 system_ext/framework/vendor.qti.ims.connection-V1.0-java.jar
 system_ext/framework/vendor.qti.ims.connectionaidlservice-V1-java.jar
@@ -3482,10 +3472,8 @@ system_ext/lib64/libdpmctmgr.so
 system_ext/lib64/libdpmfdmgr.so
 system_ext/lib64/libdpmframework.so
 system_ext/lib64/libdpmtcm.so
-system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so
 system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so
 system_ext/lib64/libmmosal.so
-system_ext/lib64/libmmparser_lite.so
 system_ext/lib64/libmmrtpdecoder.so
 system_ext/lib64/libmmrtpencoder.so
 system_ext/lib64/libqcc.so
@@ -3502,6 +3490,7 @@ system_ext/lib64/libwfdmminterface.so
 system_ext/lib64/libwfdmmsink.so
 system_ext/lib64/libwfdmmsrc_system.so
 system_ext/lib64/libwfdnative.so;SYMLINK=system_ext/priv-app/WfdService/lib/arm64/libwfdnative.so
+system_ext/lib64/libwfdparserlite.so
 system_ext/lib64/libwfdrtsp.so
 system_ext/lib64/libwfdservice.so
 system_ext/lib64/libwfdsinksm.so
@@ -3512,6 +3501,7 @@ system_ext/lib64/libwfduibcsrc.so
 system_ext/lib64/libwfduibcsrcinterface.so
 system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so
 system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so
+system_ext/lib64/vendor.qti.ImsVtService-ndk.so
 system_ext/lib64/vendor.qti.diaghal@1.0.so
 system_ext/lib64/vendor.qti.hardware.dpmaidlservice-V1-ndk.so
 system_ext/lib64/vendor.qti.hardware.dpmservice@1.0.so
@@ -3521,7 +3511,7 @@ system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so
 system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2.so
 system_ext/lib64/vendor.qti.hardware.qccvndhal@1.0.so
 system_ext/lib64/vendor.qti.hardware.wifidisplaysession@1.0.so
-system_ext/lib64/vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk.so
+system_ext/lib64/vendor.qti.hardware.wifidisplaysession_aidl-V2-ndk.so
 system_ext/lib64/vendor.qti.ims.datachannelservice-V1-ndk.so
 system_ext/lib64/vendor.qti.ims.datachannelservice-V2-ndk.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.0.so

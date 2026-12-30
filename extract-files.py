@@ -94,23 +94,16 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/bin/wfdservice64': blob_fixup()
         .add_needed('libwfdservice_shim.so'),
     'system_ext/lib64/libwfdmmsrc_system.so': blob_fixup()
-        .add_needed('libaudiobase.so')
         .add_needed('libgui_shim.so'),
     'system_ext/lib64/libwfdnative.so': blob_fixup()
         .add_needed('libbinder_shim.so')
         .add_needed('libinput_shim.so')
         .remove_needed('android.hidl.base@1.0.so'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .add_needed('libaudiobase.so')
         .replace_needed(
             'android.media.audio.common.types-V4-cpp.so',
             'android.media.audio.common.types-V5-cpp.so'
         ),
-    'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
-        .replace_needed(
-            'libprotobuf-cpp-full.so',
-            'libprotobuf-cpp-full-21.7.so'
-    ),
     'vendor/bin/slim_daemon': blob_fixup()
         .replace_needed(
             'libsensorndkbridge.so',
@@ -184,7 +177,6 @@ blob_fixups: blob_fixups_user_type = {
     (
         'system_ext/etc/seccomp_policy/tcmd.policy',
         'vendor/etc/seccomp_policy/atfwd@2.0.policy',
-        'vendor/etc/seccomp_policy/qesdksec.policy',
     ): blob_fixup()
         .add_line_if_missing('lseek: 1'),
     'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
@@ -247,9 +239,9 @@ module = ExtractUtilsModule(
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument('--china-source', help='Extracted OS3.0.318.0.WPRCNXM stock directory')
-    parser.add_argument('--global-modem', help='Stock OS3.0.308.0.WPRMIXM modem.img')
-    parser.add_argument('--china-modem', help='Stock OS3.0.318.0.WPRCNXM modem.img')
+    parser.add_argument('--china-source', help='Extracted OS4.0.1.0.XPRCNXM stock directory')
+    parser.add_argument('--global-modem', help='Stock OS4.0.1.0.XPRMIXM modem.img')
+    parser.add_argument('--china-modem', help='Stock OS4.0.1.0.XPRCNXM modem.img')
     variant_args, remaining = parser.parse_known_args()
     sys.argv[1:] = remaining
     utils = FlouriteExtractUtils.device(module)

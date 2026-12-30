@@ -34,12 +34,9 @@ bool validStreams(const int32_t* data, size_t count) {
     return true;
 }
 
-// Audited OS3.0.304.0/OS3.0.306.0 libmicamera_hal_core.so only. These two
-// return PCs and their stream-tag semantics are unchanged in 306.
-// Extraction pins the entire .text
-// (including these BL instructions), ELF architecture and original import.
-// These are return PCs, not function entry points or file offsets. The wrapper
-// is imported by this one DSO only. All other update(int32) calls pass through.
+// Return PCs in MockCamera::initStaticInfo for the pinned HyperOS 3 and 4
+// cores. Extraction checks the complete text and the metadata import before
+// installing the shim. All other int32 updates pass through.
 UpdateSite updateSite(void* caller) {
     static const uintptr_t base = [caller]() -> uintptr_t {
         Dl_info info{};
@@ -51,8 +48,8 @@ UpdateSite updateSite(void* caller) {
     }();
     if (!base) return UpdateSite::Other;
     const uintptr_t offset = reinterpret_cast<uintptr_t>(caller) - base;
-    if (offset == 0x24847c) return UpdateSite::VendorStreams;
-    if (offset == 0x248448) return UpdateSite::LegacyDngStreams;
+    if (offset == 0x24847c || offset == 0x2485a0) return UpdateSite::VendorStreams;
+    if (offset == 0x248448 || offset == 0x24856c) return UpdateSite::LegacyDngStreams;
     return UpdateSite::Other;
 }
 }  // namespace
